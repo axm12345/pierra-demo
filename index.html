@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Pierra Clinic (ตัวอย่างเว็บไซต์)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23e0438f'/%3E%3Ctext x='32' y='43' font-size='38' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-weight='700'%3EP%3C/text%3E%3C/svg%3E">
+<meta name="description" content="ตัวอย่างเว็บไซต์สำหรับ Pierra Clinic ทำโดย Harshit">
+<meta property="og:title" content="Pierra Clinic · ตัวอย่างเว็บไซต์">
+<meta property="og:description" content="ตัวอย่างเว็บไซต์ใหม่สำหรับคลินิก: เลือกปัญหาผิว ดูบริการและราคา แล้วทักไลน์ได้ทันที">
+<meta property="og:image" content="https://axm12345.github.io/pierra-demo/img/front.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Noto+Serif+Thai:wght@600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-clinical: fresh, white, fast on a cheap Android phone
+   IDEA the clinic's front-desk menu: "what's bothering your skin?" -> treatments, prices, LINE message ready
+   PICTURE the concern picker itself: chips that filter treatment cards and write the LINE message
+   COLOUR white, ink #1f2a33, brand pink #e0438f, blush #fdf1f6, fresh mint #eef8f5, LINE green on LINE only
+   TYPE Playfair Display italic wordmark, Noto Serif Thai headings, IBM Plex Sans Thai text
+   LAYOUT phone: short hero, picker in first screen, sticky LINE/Call bar; laptop: hero left + doctor card right, picker full width */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#1f2a33;--soft:#5d6b75;--pink:#e0438f;--pinkdk:#c22f76;--blush:#fdf1f6;--blush2:#f9dbe9;--mint:#eef8f5;--mint2:#cfeee3;--rule:#ececf0;--line:#06c755}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;margin:0;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+img{display:block;max-width:100%}
+:root:not([data-lang=en]) .en{display:none}
+:root[data-lang=en] .th{display:none}
+h1,h2,h3{font-family:"Noto Serif Thai",Georgia,serif;font-weight:600;line-height:1.2;margin:0}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;border:1.5px solid var(--pink);color:var(--pink);background:#fff;cursor:pointer;font:600 15px/1 "IBM Plex Sans Thai",sans-serif;white-space:nowrap}
+.btn.line{background:var(--line);border-color:var(--line);color:#fff}
+.btn.pink{background:var(--pink);color:#fff}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.chip:focus-visible,.lang:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:49}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px))}
+header .wrap{display:flex;align-items:center;gap:16px}
+.logo{text-decoration:none;margin-right:auto;line-height:1;color:var(--pink)}
+.logo b{font:700 italic 24px/1 "Playfair Display",Georgia,serif}
+.logo small{display:block;font:500 12px/1.3 "IBM Plex Sans Thai",sans-serif;color:var(--soft);margin-top:3px}
+nav{display:flex;gap:18px;font-size:15px}
+nav a{text-decoration:none;color:var(--soft)}
+.lang{border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:999px;padding:0 12px;font:600 13px/1 "IBM Plex Sans Thai",sans-serif;cursor:pointer;min-height:38px}
+.hdr-cta{display:flex;gap:8px}
+@media(max-width:860px){nav,.hdr-cta{display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(20px,3vw,32px)}
+.hero h1{font-size:clamp(30px,4.4vw,52px)}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero p{color:var(--soft);font-size:clamp(16px,1.4vw,18px);margin:12px 0 20px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.doccard{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;background:var(--blush);border-radius:24px;padding:18px}
+.doccard img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 50%;border:3px solid #fff}
+.doccard b{display:block;font-size:16px;line-height:1.35}
+.doccard span{display:block;font-size:13.5px;color:var(--soft);line-height:1.45}
+.doccard .tick{color:var(--pinkdk);font-weight:600;margin-top:6px;font-size:14px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .cta{display:none}.doccard{grid-template-columns:64px minmax(0,1fr);padding:12px 14px;border-radius:18px}.doccard img{width:64px;height:64px}}
+#find{padding-top:clamp(8px,2vw,24px)}
+section[id]{scroll-margin-top:68px}
+body.planon{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+.pick-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:14px}
+.pick-h h2{font-size:clamp(24px,3vw,34px)}
+.pick-h p{margin:0;color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+@media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);padding-bottom:6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{scroll-snap-align:start}}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--rule);background:#fff;color:var(--ink);font:500 15px/1 "IBM Plex Sans Thai",sans-serif;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.chip i{font-style:normal;font-size:12px;color:var(--soft);background:var(--blush);border-radius:999px;padding:3px 7px}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.chip[aria-pressed=true] i{background:#ffffff33;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.tcard{border:1px solid var(--rule);border-radius:20px;padding:18px 18px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start;background:#fff}
+.tcard.hit{border-color:var(--blush2);background:linear-gradient(#fff,#fff) padding-box}
+.tcard h3{font-size:19px;line-height:1.35}
+.tcard .desc{grid-column:1/-1;color:var(--soft);font-size:14.5px;margin:2px 0 10px}
+.tcard .price{text-align:right;white-space:nowrap;font-weight:600;color:var(--pinkdk);font-size:20px;line-height:1.2}
+.tcard .price small{display:block;font-size:12px;font-weight:500;color:var(--soft)}
+.tcard .price.ask{font-size:14px;color:var(--soft);font-weight:500;padding-top:4px}
+.tcard .foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12.5px;background:var(--mint);color:#2b6b58;border-radius:999px;padding:3px 9px}
+.ask-line{font-size:14px;font-weight:600;color:#05a648;text-decoration:none;white-space:nowrap;padding:8px 0}
+.empty{grid-column:1/-1;color:var(--soft);padding:20px 0}
+.plan{position:fixed;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:56;padding:0 max(16px,env(safe-area-inset-left,0px));transform:translateY(140%);transition:transform .25s ease;pointer-events:none}
+.plan.on{transform:none;pointer-events:auto}
+.plan .in{max-width:640px;margin:0 auto;background:var(--ink);color:#fff;border-radius:18px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px #1f2a3340}
+.plan .txt{flex:1;font-size:14px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.plan .btn{min-height:44px;padding:0 16px}
+@media(min-width:861px){.plan{bottom:24px}body{padding-bottom:0}}
+.sec-h{margin-bottom:20px}
+.sec-h h2{font-size:clamp(24px,3vw,34px)}
+.sec-h p{color:var(--soft);margin:6px 0 0}
+.prices{display:grid;gap:10px}
+details{border:1px solid var(--rule);border-radius:18px;background:#fff;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--pink);line-height:1}
+details[open] summary::after{content:"−"}
+summary span.n{font-weight:400;font-size:14px;color:var(--soft);margin-left:auto}
+.plist{list-style:none;margin:0;padding:0 18px 10px}
+.plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:11px 0;border-top:1px solid var(--rule);font-size:15.5px}
+.plist b{font-weight:600;white-space:nowrap;color:var(--pinkdk)}
+.plist .c{color:var(--soft);font-weight:500}
+.note{font-size:13.5px;color:var(--soft);margin-top:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--mint);color:#2b6b58;display:grid;place-items:center;font-weight:600;font-size:18px}
+.steps b{display:block;font-size:17px}
+.steps span{color:var(--soft);font-size:15px}
+.doc2{background:var(--blush);border-radius:24px;padding:22px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center}
+.doc2 img{width:120px;height:150px;border-radius:16px;object-fit:cover;object-position:50% 25%}
+.doc2 h3{font-size:21px}
+.doc2 p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.doc2 ul{margin:10px 0 0;padding-left:18px;font-size:14.5px}
+@media(max-width:420px){.doc2{grid-template-columns:1fr}.doc2 img{width:100%;height:200px}}
+.photos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.photos figure{flex:0 0 clamp(200px,40vw,280px);margin:0;scroll-snap-align:start}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.photos figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+.visit{background:var(--mint)}
+.visit dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 18px;font-size:16px}
+.visit dt{color:var(--soft)}
+.visit dd{margin:0}
+.mapbox{background:#fff;border-radius:22px;padding:20px;display:grid;gap:12px}
+.mapbox svg{width:100%;height:auto;border-radius:14px;background:#f6f8f7}
+footer{border-top:1px solid var(--rule);padding:22px max(5vw,16px);font-size:13.5px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:57;background:#fff;border-top:1px solid var(--rule);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.bar .btn{width:100%}
+@media(min-width:861px){.bar{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plan{transition:none}}
+.subs{grid-column:1/-1;list-style:none;margin:0 0 10px;padding:0}
+.subs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:7px 0;border-top:1px solid var(--rule);font-size:14.5px}
+.subs b{white-space:nowrap;color:var(--pinkdk);font-weight:600}
+.desc:empty{display:none}
+.demo-banner{background:#1f2a33;color:#fff;font-size:13px;text-align:center;padding:6px 16px;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="demo-banner"><span class="th">ตัวอย่างเว็บไซต์ที่ Harshit ทำเสนอคลินิก ยังไม่ใช่เว็บไซต์ทางการ</span><span class="en">A demo website Harshit made for the clinic. Not the official site yet.</span></div>
+
+
+<header><div class="wrap">
+  <a class="logo" href="#top"><b>Pierra Clinic</b><small><span class="th">คลินิกผิวหนังและความงาม</span><span class="en">Skin &amp; aesthetic clinic</span></small></a>
+  <nav><a href="#find"><span class="th">บริการและราคา</span><span class="en">Services &amp; prices</span></a><a href="#doctor"><span class="th">คุณหมอ</span><span class="en">Doctor</span></a><a href="#visit"><span class="th">เดินทาง</span><span class="en">Visit</span></a></nav>
+  <button class="lang" id="lang" aria-label="Switch language">EN</button>
+  <div class="hdr-cta"><a class="btn" href="tel:+66844518249">084 451 8249</a><a class="btn line" href="https://line.me/R/ti/p/%40pierraskincare">LINE</a></div>
+</div></header>
+
+<section class="band" id="top" style="padding-block:0"><div class="wrap hero">
+  <div>
+    <h1><span class="th">ดูแลปัญหาผิว<em>โดยแพทย์ผิวหนัง</em></span><span class="en">Skin care <em>by a dermatology doctor</em></span></h1>
+    <p><span class="th">สิว ฝ้า ผื่นผิวหนัง ผมร่วง เน้นรักษา “ทั้งผิวและปัจจัยชีวิต” เพื่อผลลัพธ์ระยะยาว</span><span class="en">Acne, melasma, skin rashes, hair loss. Treating “both the skin and your lifestyle” for long-term results.</span></p>
+    <div class="cta"><a class="btn pink" href="#find"><span class="th">ดูบริการและราคา</span><span class="en">See services &amp; prices</span></a><a class="btn line" href="https://line.me/R/ti/p/%40pierraskincare"><span class="th">แอดไลน์ @pierraskincare</span><span class="en">LINE @pierraskincare</span></a></div>
+  </div>
+  <a class="doccard" href="#doctor" style="text-decoration:none;color:inherit">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23ffffff'/%3E%3Ctext x='100' y='132' font-size='112' text-anchor='middle' fill='%23e0438f' font-family='Georgia,serif' font-weight='700'%3EP%3C/text%3E%3C/svg%3E" alt="">
+    <div><b><span class="th">คุณหมอประจำคลินิก</span><span class="en">Our doctor</span></b><span><span class="th">แพทย์เฉพาะทาง</span><span class="en">Specialist,</span> Diploma in Dermatology and Dermatosurgery</span><span class="tick"><span class="th">เราใส่ใจ มั่นใจได้แพทย์ดูแลเองทุกเคส</span><span class="en">The doctor takes care of every case herself</span></span></div>
+  </a>
+</div></section>
+
+<section class="band" id="find"><div class="wrap">
+  <div class="pick-h"><h2><span class="th">มองหาการรักษาเรื่องอะไร?</span><span class="en">What are you looking for?</span></h2><p><span class="th">เลือกได้หลายข้อ</span><span class="en">Pick one or more</span></p></div>
+  <div class="chips" id="chips" role="group" aria-label="Concerns"></div>
+  <div class="grid" id="grid" aria-live="polite"><p class="empty">กำลังโหลดบริการ…</p></div>
+  <p class="note"><span class="th">ราคาอาจเปลี่ยนแปลงตามโปรโมชัน สอบถามราคาปัจจุบันทางไลน์ · รายการที่ไม่มีราคา สอบถามคลินิกโดยตรง</span><span class="en">Prices may change with promotions; ask on LINE for current prices. Items without a price: ask the clinic.</span></p>
+</div></section>
+
+<div class="plan" id="plan"><div class="in"><div class="txt" id="plantxt"></div><a class="btn line" id="planbtn" href="https://line.me/R/ti/p/%40pierraskincare"><span class="th">ส่งทางไลน์</span><span class="en">Send on LINE</span></a></div></div>
+
+<section class="band" id="doctor" style="background:var(--blush)"><div class="wrap two">
+  <div class="doc2">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23ffffff'/%3E%3Ctext x='100' y='132' font-size='112' text-anchor='middle' fill='%23e0438f' font-family='Georgia,serif' font-weight='700'%3EP%3C/text%3E%3C/svg%3E" alt="">
+    <div>
+      <h3><span class="th">คุณหมอประจำคลินิก</span><span class="en">Our doctor</span></h3>
+      <p><span class="th">เพียร์ร่าคลินิกก่อตั้งเมื่อปี พ.ศ. 2565</span><span class="en">Pierra Clinic was founded in 2022.</span></p>
+      <ul>
+        <li><span class="th">แพทย์เฉพาะทาง</span><span class="en">Specialist,</span> Diploma in Dermatology and Dermatosurgery</li>
+        <li><span class="th">รักษาโรคผิวหนัง หนังศีรษะ เล็บ สิว ฝ้า กระ</span><span class="en">Treats skin disease, scalp, nails, acne, melasma and freckles</span></li>
+        <li>Dermatology + Lifestyle Medicine</li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <div class="sec-h"><h2><span class="th">นัดหมายได้ 3 ทาง</span><span class="en">Three ways to book</span></h2></div>
+    <ol class="steps">
+      <li><div><b><span class="th">ไลน์ @pierraskincare</span><span class="en">LINE @pierraskincare</span></b><span><a href="https://line.me/R/ti/p/%40pierraskincare"><span class="th">แอดไลน์คลินิก</span><span class="en">Add the clinic on LINE</span></a></span></div></li>
+      <li><div><b><span class="th">โทร 084 451 8249</span><span class="en">Call 084 451 8249</span></b><span><a href="tel:+66844518249"><span class="th">โทรหาคลินิก</span><span class="en">Call the clinic</span></a></span></div></li>
+      <li><div><b><span class="th">ซื้อคูปองบน GoWabi</span><span class="en">Buy a voucher on GoWabi</span></b><span><span class="th">แล้วโทรนัดวันเข้ารับบริการกับคลินิก</span><span class="en">then call the clinic to book your date</span> · <a href="https://www.gowabi.com/th/provider/pierra-clinic">GoWabi</a></span></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sec-h"><h2><span class="th">ภายในคลินิก</span><span class="en">Inside the clinic</span></h2></div>
+  <div class="photos">
+    <figure><img src="img/waiting.jpg" alt="ภายในคลินิก" loading="lazy"></figure>
+    <figure><img src="img/front.jpg" alt="ภายในคลินิก" loading="lazy"></figure>
+    <figure><img src="img/room1.jpg" alt="ภายในคลินิก" loading="lazy"></figure>
+    <figure><img src="img/room2.jpg" alt="ภายในคลินิก" loading="lazy"></figure>
+  </div>
+</div></section>
+
+<section class="band visit" id="visit"><div class="wrap two">
+  <div>
+    <div class="sec-h"><h2><span class="th">มาที่คลินิก</span><span class="en">Find us</span></h2><p><span class="th">คลินิกอยู่ปากซอยบางแวก 30 ตรงข้ามอเมซอน</span><span class="en">At the mouth of Soi Bang Waek 30, opposite Café Amazon</span></p></div>
+    <dl>
+      <dt><span class="th">ที่อยู่</span><span class="en">Address</span></dt><dd><span class="th">362 ถ.บางแวก (จรัญสนิทวงศ์ 13) แขวงบางแวก เขตภาษีเจริญ กรุงเทพฯ 10160</span><span class="en">362 Bang Waek Rd (Charan Sanitwong 13), Bang Waek, Phasi Charoen, Bangkok 10160</span></dd>
+      <dt><span class="th">เวลา</span><span class="en">Hours</span></dt><dd><span class="th">จันทร์–อาทิตย์ 11:00–19:00</span><span class="en">Mon–Sun 11:00–19:00</span></dd>
+      <dt><span class="th">จอดรถ</span><span class="en">Parking</span></dt><dd><span class="th">มีที่จอดรถบริเวณลานจอดของคลินิก</span><span class="en">Parking in the clinic's lot</span></dd>
+      <dt>LINE</dt><dd>@pierraskincare</dd>
+      <dt><span class="th">โทร</span><span class="en">Phone</span></dt><dd><a href="tel:+66844518249">084 451 8249</a></dd>
+      <dt><span class="th">อีเมล</span><span class="en">Email</span></dt><dd>pierraskincare@gmail.com</dd>
+    </dl>
+    <div class="cta"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=13.7379308,100.4483887"><span class="th">นำทางด้วย Google Maps</span><span class="en">Directions in Google Maps</span></a><a class="btn" href="https://www.facebook.com/pierraskincare/reviews"><span class="th">ดูรีวิวบน Facebook</span><span class="en">Reviews on Facebook</span></a></div>
+  </div>
+  <div class="mapbox"><img src="img/front.jpg" alt="หน้าคลินิก" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© Pierra Clinic · <a href="https://www.facebook.com/pierraskincare/">Facebook</a> · <a href="https://www.tiktok.com/@pierraclinic">TikTok</a> · LINE @pierraskincare</span>
+  <span><span class="th">เว็บไซต์ตัวอย่างโดย Harshit · ข้อมูล รูป และราคา จาก Facebook, TikTok และหน้า GoWabi ของคลินิก</span><span class="en">Demo by Harshit · info, photos and prices from the clinic's Facebook, TikTok and GoWabi pages</span></span>
+</div></footer>
+
+<div class="bar"><a class="btn line" href="https://line.me/R/ti/p/%40pierraskincare"><span class="th">แอดไลน์ จองคิว</span><span class="en">Book on LINE</span></a><a class="btn" href="tel:+66844518249"><span class="th">โทร</span><span class="en">Call</span></a></div>
+
+<script>
+{
+  // Every service and price below is copied from the clinic's own pages:
+  // GoWabi listing gowabi.com/th/provider/pierra-clinic (prices, Dec 2026) and the Facebook cover image (services without prices).
+  const OA = '%40pierraskincare';
+  const lineMsg = text => `https://line.me/R/oaMessage/${OA}/?${encodeURIComponent(text)}`;
+  const C = [
+    ['acne','สิว','Acne'],['melasma','ฝ้า กระ','Melasma, freckles'],['skin','โรคผิวหนัง ผื่น เชื้อรา','Skin disease, rash, fungal'],
+    ['scalp','ผมร่วง หนังศีรษะ เล็บ','Hair loss, scalp, nails'],['tags','ติ่งเนื้อ กระเนื้อ หูด','Skin tags, flecks, warts'],['hair','กำจัดขน','Hair removal'],
+    ['bright','ผิวกระจ่างใส','Brightening'],['lift','ยกกระชับ','Lifting'],['slim','หน้าเรียว ริ้วรอย','Face slimming, wrinkles'],['care','ทรีทเมนต์และฟื้นบำรุงผิว','Treatments, skin boosters']
+  ];
+  const T = [
+    {th:'ตรวจรักษาโรคผิวหนัง',en:'Skin disease treatment',dth:'ผื่นผิวหนังอักเสบ ภูมิแพ้ผิวหนัง ลมพิษ เซ็บเดิร์ม เชื้อรา กลาก เกลื้อน หนังศีรษะลอก คัน ผมร่วง ผมบาง เชื้อราในเล็บ แผลเป็น หูด',den:'Dermatitis, skin allergy, hives, seborrheic dermatitis, fungal infections, flaky itchy scalp, hair loss and thinning, nail fungus, scars, warts',c:['skin','scalp','tags']},
+    {th:'ฉีดสิวอักเสบ (1 บริเวณ)',en:'Inflamed acne injection (1 area)',p:150,c:['acne']},
+    {th:'ฉีดสิวอักเสบทั่วใบหน้า',en:'Inflamed acne injection, whole face',p:500,c:['acne']},
+    {th:'ปรึกษาปัญหาสิว โปรแกรม S / M / L',en:'Acne consultation, programme S / M / L',subs:[['S',990],['M',1290],['L',1790]],c:['acne']},
+    {th:'เมโสลดสิว Anti Acne Bright (1 ครั้ง)',en:'Anti Acne Bright meso (1 session)',p:2290,c:['acne']},
+    {th:'เมโสลดฝ้า Melasma (1 ครั้ง)',en:'Melasma meso (1 session)',p:1390,c:['melasma']},
+    {th:'โปรแกรมรักษาฝ้า',en:'Melasma programme',p:3500,c:['melasma']},
+    {th:'เลเซอร์จี้กระ ติ่งเนื้อ ด้วย CO2',en:'CO2 laser for flecks and skin tags',p:700,c:['tags']},
+    {th:'เลเซอร์กำจัดขนด้วยเครื่อง Diode (1 ครั้ง)',en:'Diode laser hair removal (1 session)',dth:'Diode Laser เครื่องจากเยอรมัน',den:'Diode laser machine from Germany',subs:[['รักแร้ / หนวด / เครา|Underarms / moustache / beard',490],['บิกินี่|Bikini',690],['บราซิลเลียน|Brazilian',790],['แขน / หน้าอก|Arms / chest',890],['ขา / แผ่นหลัง|Legs / back',1090],['ใบหน้า|Face',1290]],c:['hair']},
+    {th:'เลเซอร์กระจ่างใสด้วยเครื่อง Diode รักแร้ (1 ครั้ง)',en:'Diode brightening laser, underarms (1 session)',p:490,c:['bright']},
+    {th:'เลเซอร์ใบหน้ากระจ่างใสด้วยเครื่อง IPL (1 ครั้ง)',en:'IPL facial brightening laser (1 session)',p:1390,c:['bright']},
+    {th:'เมโส Bright (สะกิด) (1 ครั้ง)',en:'Bright meso (1 session)',p:1090,c:['bright']},
+    {th:'ผลักวิตามินผิวกระจ่างใสด้วยเครื่อง Phono + มาส์ก (1 ครั้ง)',en:'Phono vitamin push for brighter skin + mask (1 session)',p:790,c:['bright','care']},
+    {th:'กระชับผิวหน้าด้วยเครื่อง RF (1 ครั้ง)',en:'RF facial firming (1 session)',p:1190,c:['lift']},
+    {th:'ยกกระชับ Focus Lift แก้ม + เหนียง (400 ช็อต)',en:'Focus Lift ultrasound, cheeks + double chin (400 shots)',p:4990,c:['lift']},
+    {th:'เมโสแฟตสลายไขมัน Neobella (8 cc)',en:'Neobella fat-dissolving meso (8 cc)',p:3500,c:['slim']},
+    {th:'โบลดริ้วรอย หน้าเรียว · โบรักแร้ลดเหงื่อ',en:'Botulinum for wrinkles, face slimming, underarm sweating',c:['slim']},
+    {th:'ทรีทเม้นท์ผลัดเซลล์ผิว Peeling (1 ครั้ง)',en:'Peeling treatment (1 session)',p:1190,c:['care']},
+    {th:'ทรีทเม้นท์ D-Cool + มาส์ก (1 ครั้ง)',en:'D-Cool treatment + mask (1 session)',p:1290,c:['care']},
+    {th:'ไมโครนีดลิ่ง',en:'Microneedling',p:2990,c:['care']},
+    {th:'วิทารัน 1 ซีซี',en:'Vitaran 1 cc',p:4990,c:['care']},
+    {th:'กรอผิวด้วยเกล็ดอัญมณี · มาเด้คอลลาเจน · PRP พรีเมียม',en:'Diamond microdermabrasion · Madé collagen · Premium PRP',c:['care']}
+  ];
+  const root = document.documentElement;
+  const S = (th, en) => `<span class="th">${th}</span><span class="en">${en}</span>`;
+  const nameOf = k => C.find(c => c[0] === k);
+  const chips = document.getElementById('chips'), grid = document.getElementById('grid');
+  const plan = document.getElementById('plan'), plantxt = document.getElementById('plantxt'), planbtn = document.getElementById('planbtn');
+  const sel = new Set();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = n => n.toLocaleString('en-US');
+  const isEn = () => root.dataset.lang === 'en';
+
+  chips.innerHTML = `<button class="chip" data-k="all" aria-pressed="true">${S('ทั้งหมด','All')}</button>` +
+    C.map(([k, th, en]) => `<button class="chip" data-k="${k}" aria-pressed="false">${S(th, en)} <i>${T.filter(t => t.c.includes(k)).length}</i></button>`).join('');
+
+  const priceHtml = t => {
+    if (t.p) return `<div class="price">${fmt(t.p)} ฿</div>`;
+    if (t.subs) return `<div class="price"><small>${S('เริ่ม','from')}</small>${fmt(Math.min(...t.subs.map(s => s[1])))} ฿</div>`;
+    return `<div class="price ask">${S('สอบถามคลินิก','Ask the clinic')}</div>`;
+  };
+  const subsHtml = t => t.subs ? `<ul class="subs">${t.subs.map(([n, v]) => { const [a, b] = n.includes('|') ? n.split('|') : [n, n]; return `<li><span>${S(a, b)}</span><b>${fmt(v)} ฿</b></li>`; }).join('')}</ul>` : '';
+
+  const render = () => {
+    const list = sel.size ? T.filter(t => t.c.some(k => sel.has(k))) : T;
+    const before = new Map([...grid.children].map(el => [el.dataset.id, el.getBoundingClientRect()]));
+    grid.innerHTML = list.map(t => {
+      const i = T.indexOf(t);
+      return `<article class="tcard" data-id="${i}">
+        <h3>${S(t.th, t.en)}</h3>${priceHtml(t)}
+        ${t.dth ? `<p class="desc">${S(t.dth, t.den)}</p>` : '<p class="desc"></p>'}
+        ${subsHtml(t)}
+        <div class="foot"><div class="tags">${t.c.map(k => `<span>${S(nameOf(k)[1], nameOf(k)[2])}</span>`).join('')}</div>
+        <a class="ask-line" href="${lineMsg(`สวัสดี สนใจ ${t.th}`)}">${S('ถามทางไลน์ →','Ask on LINE →')}</a></div>
+      </article>`;
+    }).join('');
+    if (!reduce) [...grid.children].forEach((el, n) => {
+      const b = before.get(el.dataset.id), a = el.getBoundingClientRect();
+      const kf = b ? [{transform:`translate(${b.left - a.left}px,${b.top - a.top}px)`},{transform:'none'}] : [{opacity:0,transform:'translateY(12px) scale(.98)'},{opacity:1,transform:'none'}];
+      el.animate(kf, {duration: 320, delay: b ? 0 : Math.min(n, 8) * 30, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards'});
+    });
+    chips.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === 'all' ? String(!sel.size) : String(sel.has(b.dataset.k))));
+    if (sel.size) {
+      const names = [...sel].map(k => nameOf(k));
+      plantxt.innerHTML = S(`สอบถามเรื่อง: ${names.map(n => n[1]).join(', ')}`, `Ask about: ${names.map(n => n[2]).join(', ')}`);
+      planbtn.href = lineMsg(`สวัสดี อยากสอบถามเรื่อง ${names.map(n => n[1]).join(', ')}`);
+      plan.classList.add('on');
+    } else plan.classList.remove('on');
+    document.body.classList.toggle('planon', sel.size > 0);
+  };
+
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    const k = b.dataset.k;
+    if (k === 'all') sel.clear(); else sel.has(k) ? sel.delete(k) : sel.add(k);
+    render();
+  });
+  render();
+
+  const langBtn = document.getElementById('lang');
+  const setLang = l => { root.dataset.lang = l; root.lang = l; langBtn.textContent = l === 'en' ? 'ไทย' : 'EN'; try { localStorage.setItem('pierra-lang', l); } catch (e) {} };
+  let saved = 'th'; try { saved = localStorage.getItem('pierra-lang') || 'th'; } catch (e) {}
+  setLang(saved);
+  langBtn.addEventListener('click', () => setLang(isEn() ? 'th' : 'en'));
+}
+</script>
+
+</body>
+</html>
